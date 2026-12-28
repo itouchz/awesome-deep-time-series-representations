@@ -5,8 +5,6 @@ This repository is intended to help readers interested in learning universal rep
 Since the paper has been accepted by ACM Computing Surveys as the definitive version of record, we will update this repository regularly, in line with top-tier conference publication cycles, to keep it up to date _through **NeurIPS 2026**_. 
 After that, if your paper is missing or you have other requests, please open an issue, submit a pull request, or contact patara.t@kaist.ac.kr
 
-> Latest Batch: IJCAI 2025, ICDM 2025, ICDE 2025, CIKM 2025, KDD 2025, ICML 2025, NeurIPS 2025 → NeurIPS 2026.
-
 ![time-series representation learning framework](https://github.com/user-attachments/assets/8285d348-752c-430e-9815-b8f13bf5fa41)
 
 
