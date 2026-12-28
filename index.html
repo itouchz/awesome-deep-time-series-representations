@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Awesome Deep Time-Series Representations</title>
+<meta name="description" content="Papers on universal time-series representation learning, arranged by the taxonomy of the ACM Computing Surveys article by Trirat et al. Browse by design element, subcategory, downstream task, venue and year.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Awesome Deep Time-Series Representations">
+<meta property="og:description" content="Browse papers on universal time-series representation learning by design element, downstream task, venue and year.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23cc3311' d='M2 18h8v12H2z'/%3E%3Cpath fill='%23007a5e' d='M12 10h8v20h-8z'/%3E%3Cpath fill='%232352ad' d='M22 2h8v28h-8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:wght@400;600&display=swap">
+<style>
+/* Red, green and blue stand for training data, network architecture and learning objective, as in the survey's figures.
+   The shades are chosen so that color-blind readers can tell them apart; each element also has its own marker shape. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111317);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#575d66,#a5acb8);--line:light-dark(#dcdfe4,#2d3139);--soft:light-dark(#f3f4f6,#1b1e24);--link:light-dark(#2352ad,#8fb1ff);
+--data:light-dark(#c31,#f4694c);--neural:light-dark(#007a5e,#17a589);--learning:light-dark(#2352ad,#6a96f5);
+--data-t:light-dark(#ee4c2c,#f4694c);--neural-t:light-dark(#00a680,#17a589);--learning-t:light-dark(#3d70e6,#6a96f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Libertinus Sans","Linux Biolinum O",Optima,Candara,Calibri,Carlito,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.1;text-wrap:balance}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid light-dark(#e89b00,#ffc44d);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1400px;margin-inline:auto;padding-inline:clamp(16px,3vw,40px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.act{color:var(--link);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;min-height:40px;white-space:nowrap}
+/* marker of each design element: square, circle, diamond */
+.m{display:inline-block;flex:none;width:10px;height:10px;background:var(--c);border-radius:1px}.m.neural{border-radius:50%}.m.learning{transform:rotate(45deg) scale(.86)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{padding-top:clamp(18px,1.8vw,26px)}
+h1{font-size:clamp(31px,3.6vw,45px);letter-spacing:-.012em}
+.lead{margin:7px 0 4px;color:var(--mute);text-wrap:pretty}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px;border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:24px;overflow:auto hidden;scrollbar-width:none}
+nav a,nav button{flex:none;display:flex;align-items:center;min-height:46px;white-space:nowrap}
+.tabs a{color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}
+.tabs a:hover{border-color:var(--line)}.tabs a[aria-current]{border-color:var(--ink);font-weight:700}
+
+/* The taxonomy (Table 2 of the survey) by year */
+#map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 26px;padding-block:16px 8px;--cw:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n),var(--cw)) 27px;gap:2px;padding-inline:8px 4px;font-variant-numeric:tabular-nums}
+.head{background:var(--f);color:#fff;padding-block:7px 5px;border-radius:4px;margin-bottom:5px;align-items:stretch}
+.name{text-align:left;font-weight:700;font-size:20px;line-height:1.1;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.name small{font-weight:400;font-size:15px;display:flex;align-items:center;gap:7px}.name .m{background:#fff}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:13px;line-height:1.2;height:74px}
+.bar i{width:13px;background:#fff;border-radius:1px 1px 0 0;margin:1px 0 3px;transition:height .25s}
+.bar:hover i,.bar.on i{background:#ffd98a}.name:hover>span,.name[aria-pressed=true]>span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+.rows h3{font-size:14px;font-weight:400;color:var(--mute);padding:7px 0 3px 8px;line-height:1.15}
+.rows .row{min-height:22px;margin-bottom:2px}
+.l{text-align:left;font-size:15px;line-height:1.12;padding:2px 0 2px 5px;margin-left:-5px;border-radius:3px}.l:hover{background:var(--soft)}
+.c{font-size:13.5px;border-radius:2px;background:color-mix(in oklab,var(--t) var(--p),var(--bg));color:light-dark(#15171a,#fff);--p:4%}
+.c:disabled{cursor:default}.c:enabled:hover{outline:2px solid var(--ink);outline-offset:0}
+.t{align-self:center;text-align:right;font-size:14px;color:var(--mute)}
+.l[aria-pressed=true]{background:var(--ink);color:var(--bg)}.c.on{outline:2px solid var(--ink);outline-offset:1px}
+.note{font-size:15px;color:var(--mute);margin:14px 0 0 8px;text-wrap:pretty}.note .tap{display:none}
+.yrs{display:none}
+.v1{--p:14%}.v2{--p:26%}.v3{--p:40%}.v4{--p:60%}.v5{background:var(--c);color:light-dark(#fff,#0c0e11)}
+@media(max-width:1179px){
+ #map{gap:0 6px;--cw:minmax(20px,40px)}.g{display:contents}
+ .head{order:1;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px 1px;padding:9px 8px 6px;margin:0}
+ .name{grid-column:1/-1;font-size:18px;justify-content:start}.head .t{display:none}.bar{height:72px}.bar i{width:72%}
+ .g:not(.open) .head{background:color-mix(in oklab,var(--t) 14%,var(--bg));color:var(--ink)}
+ .g:not(.open) :is(.bar i,.name .m){background:var(--c)}
+ .rows{order:2;grid-column:1/-1;display:none;margin-top:10px}.g.open .rows{display:block}
+ .rows .row{min-height:30px;padding-inline:0 4px}.rows h3{padding-left:0}.note{order:3;grid-column:1/-1;margin-left:0}
+ .yrs{display:grid;font-size:14px;color:var(--mute);text-align:center;align-items:end}.yrs .t{align-self:end}
+}
+@media(max-width:560px){
+ .name{font-size:clamp(12.5px,4vw,16px);min-height:58px}.name small{font-size:14px}.bar{height:48px;font-size:0}.bar span{display:none}.bar i{margin-bottom:0}
+ #map{--cw:minmax(0,21px)}.row{gap:1px}.rows .row{min-height:36px}.c,.yrs{font-size:13px}
+ .note .long{display:none}.note .tap{display:inline}nav div{gap:18px}
+}
+
+/* Filters */
+#bar{display:grid;gap:9px;padding-block:12px 6px}
+.f{display:flex;flex-wrap:wrap;gap:8px}
+#q{flex:2 1 210px}
+input[type=search],select{min-height:44px;padding:0 12px;background:var(--bg);border:1px solid light-dark(#858c97,#616976);border-radius:5px;width:100%}
+select{flex:1 1 112px;width:auto;text-overflow:ellipsis}#sub{flex-grow:1.5}
+.tick{display:flex;align-items:center;gap:7px;min-height:44px;padding-inline:6px;white-space:nowrap}.tick input{width:18px;height:18px;margin:0;accent-color:light-dark(#15171a,#eceef1)}
+#tasks{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#tasks span{color:var(--mute);margin-right:6px}
+#tasks button{min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:99px;font-variant-numeric:tabular-nums}
+#tasks button:hover{border-color:var(--ink)}#tasks button small{color:var(--mute);font-size:14px}
+#tasks button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#tasks button[aria-pressed=true] small{color:inherit}
+#tasks button:disabled{opacity:.45;cursor:default}
+
+/* What is shown, then the papers */
+#state{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+#state .wrap{display:flex;align-items:center;gap:4px 14px;min-height:50px}
+#state strong{flex:none;font-size:19px}#state .act{flex:none}
+#chips{display:flex;gap:6px;overflow:auto hidden;scrollbar-width:none;padding-block:5px;flex:0 1 auto}
+#chips button{flex:none;min-height:34px;padding:0 11px;border-radius:99px;background:var(--soft);white-space:nowrap}#chips button::after{content:" ×";font-weight:700}
+#copy{margin-left:auto}
+.def{margin-top:14px;text-wrap:pretty}
+.yr{display:grid;grid-template-columns:104px minmax(0,1fr);border-bottom:1px solid var(--ink)}
+.yr:last-child{border:0}
+.yr h2{position:sticky;top:64px;align-self:start;font-size:32px;padding-block:14px}
+.yr h2 small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:5px}
+.yr ul{list-style:none;margin:0;padding:0}
+.yr li{display:grid;grid-template-columns:92px minmax(0,1fr) 292px 178px 82px;gap:0 20px;padding-block:11px;border-top:1px solid var(--line)}
+.yr li:first-child{border:0}
+.yr li>*{font-size:15.5px;line-height:1.35}
+.v{color:var(--mute);padding-top:2px}
+.yr .p{font:18px/1.28 "Libertinus Serif","Linux Libertine O",Georgia,serif;color:var(--ink);text-decoration:none;text-wrap:pretty}
+.yr .p:hover{text-decoration:underline;color:var(--link)}
+.tags{display:flex;flex-direction:column;align-items:start;gap:2px;padding-top:2px}
+.tags button{display:flex;gap:8px;text-align:left;line-height:1.25}.tags .m{margin-top:5px}
+.tags button:hover{text-decoration:underline;text-underline-offset:.18em}
+.k{color:var(--mute);padding-top:2px}.x{display:flex;gap:12px;padding-top:2px}
+mark{background:light-dark(#ffe08a,#6b520f);color:inherit;border-radius:2px}
+@media(max-width:1279px){
+ .yr{grid-template-columns:92px minmax(0,1fr)}
+ .yr li{grid-template-columns:88px minmax(0,1fr) auto;gap:4px 14px}.yr li>*{grid-column:2/-1}.yr .v{grid-column:1;grid-row:1/9}.yr .k{grid-column:2}.yr .x{grid-column:3}
+ .tags{flex-flow:row wrap;gap:2px 14px}
+}
+@media(max-width:700px){
+ .yr{display:block}.yr h2{position:static;display:flex;align-items:baseline;gap:10px;padding-block:22px 6px}.yr h2 small{margin:0}
+ .yr li{grid-template-columns:minmax(0,1fr) auto;padding-block:14px}.yr li>*,.yr .v{grid-column:1/-1;grid-row:auto}.yr .k{grid-column:1}.yr .x{grid-column:2}.yr li:first-child{border-top:1px solid var(--line)}
+ #copy,#clear{display:none}select{flex-basis:40%}
+ #tasks{flex-wrap:nowrap;overflow:auto hidden;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}#tasks>*{flex:none}#tasks button{min-height:40px}
+}
+
+/* Surveys, open challenges, about */
+.view{padding-block:26px 10px}
+.view h2{font-size:28px;margin-bottom:6px}.view h3{font-size:20px;margin:30px 0 8px}
+.view>p{max-width:80ch;color:var(--mute)}
+.find{max-width:460px;margin-top:14px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:400;font-size:15px;color:var(--mute);border-bottom:1px solid var(--ink);padding:0 20px 6px 0}
+td{vertical-align:top;padding:9px 20px 9px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--mute)}
+td:first-child{width:56%}td a{font:18px/1.28 "Libertinus Serif","Linux Libertine O",Georgia,serif;color:var(--ink);text-decoration:none}td a:hover{color:var(--link);text-decoration:underline}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px}
+.two p,.two li{max-width:68ch}.two ul{margin:8px 0;padding-left:1.15em}.two li{margin:5px 0}.two p+p{margin-top:10px}
+figure{margin:18px 0 4px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px}figure img{display:block;width:100%;height:auto}
+figure+p{font-size:15px}
+dt{display:flex;gap:9px;align-items:center;margin-top:11px}dd{margin:0 0 0 19px;color:var(--mute);max-width:64ch}dl{margin:0}
+pre{overflow-x:auto;background:var(--soft);padding:14px 16px;border-radius:5px;font-size:14px;line-height:1.45;margin:8px 0}
+footer{margin-top:44px;border-top:1px solid var(--line)}footer p{padding-block:20px 34px;color:var(--mute);text-wrap:pretty}
+@media(max-width:900px){.two{display:block}}
+@media(max-width:700px){thead{display:none}tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}td{border:0;padding:1px 0}td:first-child{width:auto}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Awesome Deep Time-Series Representations</h1>
+  <p class="lead"><span id="count">Papers</span> on learning universal representations of time series, video and audio, arranged by the taxonomy of our survey in ACM Computing Surveys.<span id="upto"></span></p>
+  <nav aria-label="Sections">
+    <div class="tabs"><a href="#papers">Papers</a><a href="#surveys">Related surveys</a><a href="#open-challenges">Open challenges</a><a href="#about">About the survey</a></div>
+    <div><a href="https://dl.acm.org/doi/10.1145/3817600">Read the survey</a><a href="https://arxiv.org/abs/2401.03717">arXiv</a><a href="https://github.com/itouchz/awesome-deep-time-series-representations">GitHub</a><button type="button" class="act" id="cite">Copy BibTeX</button></div>
+  </nav>
+</header>
+
+<main>
+<p id="status" class="wrap" role="status" style="padding-block:24px">Loading the list…</p>
+<noscript><p class="wrap">This page needs JavaScript. The full list is also <a href="https://github.com/itouchz/awesome-deep-time-series-representations">on GitHub</a>.</p></noscript>
+
+<section id="v-papers" hidden>
+  <h2 class="vh">Papers per subcategory and year</h2>
+  <div id="map" class="wrap"></div>
+  <form id="bar" class="wrap">
+    <div class="f">
+      <input type="search" id="q" aria-label="Search papers" autocomplete="off" placeholder="Search titles, methods and venues">
+      <select id="sub" aria-label="Subcategory"></select>
+      <select id="venue" aria-label="Venue"></select>
+      <select id="year" aria-label="Year"></select>
+      <select id="mod" aria-label="Data type"></select>
+      <label class="tick"><input type="checkbox" id="code">With code</label>
+      <label class="tick"><input type="checkbox" id="later">Added after the survey</label>
+    </div>
+    <div id="tasks" role="group" aria-label="Downstream tasks"></div>
+  </form>
+  <div id="state"><div class="wrap">
+    <strong id="n" aria-live="polite"></strong><div id="chips"></div>
+    <button type="button" class="act" id="clear">Clear</button>
+    <button type="button" class="act" id="copy">Copy this list</button>
+    <button type="button" class="act" id="up" hidden>Filters ↑</button>
+  </div></div>
+  <div class="wrap"><p id="def" class="def" hidden></p><p id="gap" class="def" style="color:var(--mute)" hidden></p><div id="out"></div></div>
+</section>
+
+<section id="v-surveys" class="wrap view" hidden>
+  <h2>Related surveys</h2>
+  <input type="search" id="sq" class="find" aria-label="Find a survey" autocomplete="off" placeholder="Find a survey: imputation, contrastive…">
+  <div id="t-surveys"></div>
+</section>
+
+<section id="v-open-challenges" class="wrap view" hidden>
+  <h2>Studies on open challenges</h2>
+  <p>Starting points for the research directions in Section 7 of the survey.</p>
+  <div id="t-challenges"></div>
+</section>
+
+<section id="v-about" class="wrap view" hidden>
+  <h2>Universal Time-Series Representation Learning: A Survey</h2>
+  <p>Patara Trirat, Yooju Shin, Junhyeok Kang, Youngeun Nam, Jihye Na, Minyoung Bae, Joeun Kim, Byunghyun Kim and Jae-Gil Lee. ACM Computing Surveys 58(12), Article 321, 2026.</p>
+  <div class="two">
+    <div>
+      <figure><img src="data/framework.webp" width="1760" height="484" alt="Training data, network architecture and learning objective feed into pre-training. The pre-trained encoder is then fine-tuned or frozen and evaluated on downstream tasks such as forecasting, classification and anomaly detection."></figure>
+      <p>The three design elements and how a representation is evaluated (Figure 2 of the survey).</p>
+      <h3>How papers are arranged</h3>
+      <p>The taxonomy asks which design element a method contributes something new to: the training data, the network architecture or the learning objective. A paper with several contributions is counted under each of them.</p>
+      <h3>Which papers are listed</h3>
+      <ul>
+        <li>Written in English</li>
+        <li>Based on deep learning or neural networks</li>
+        <li>Published in or after 2018 at a top-tier conference or in a high-impact journal: rated at least A by CORE or KIISE, or in the top 20 of a Google Scholar subcategory. A recent arXiv paper also counts if its authors have published in such venues.</li>
+        <li>Evaluated on at least two downstream tasks with time-series, video or audio data</li>
+      </ul>
+      <h3>Where the labels come from</h3>
+      <p>The <span id="inref">reviewed</span> papers in the survey keep the subcategories of its Table 2. Papers added since then are placed by the same definitions. Task labels come from the abstract, full text or code of each paper, so a paper may cover more tasks than it shows here. Section, table and figure numbers follow the arXiv version of the survey.</p>
+      <h3>Cite the survey</h3>
+      <pre id="bib">@article{trirat2026universal,
+  author = {Trirat, Patara and Shin, Yooju and Kang, Junhyeok and Nam, Youngeun and Na, Jihye and Bae, Minyoung and Kim, Joeun and Kim, Byunghyun and Lee, Jae-Gil},
+  title = {Universal Time-Series Representation Learning: A Survey},
+  year = {2026},
+  issue_date = {September 2026},
+  volume = {58},
+  number = {12},
+  doi = {10.1145/3817600},
+  journal = {ACM Computing Surveys},
+  month = jun,
+  articleno = {321},
+  numpages = {40}
+}</pre>
+      <h3>Neighbor repositories</h3>
+      <ul id="repos"></ul>
+    </div>
+    <div id="glossary"></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><p>Is a paper missing? <a href="https://github.com/itouchz/awesome-deep-time-series-representations/issues/new">Open an issue</a>, send a pull request, or write to <a href="mailto:patara.t@kaist.ac.kr">patara.t@kaist.ac.kr</a>.</p></footer>
+
+<script>
+{
+/* The README is the single source: this page reads its tables, so a new README row appears here by itself.
+   data/metadata.json adds optional labels (subcategory, tasks, data type, arXiv, code), keyed by the exact paper title. */
+const README = ['README.md', 'https://raw.githubusercontent.com/itouchz/awesome-deep-time-series-representations/main/README.md'];
+
+/* Table 2 of the survey: design element > section > [subcategory, short label on the map, what it does] */
+const TAXONOMY = [
+  {id: 'data', name: 'Data-centric', heading: 'Data-Centric', field: '#c31', about: 'Improves the quality of the training data, or increases its quantity.', parts: [
+    ['Improving quality', '3.1', [
+      ['Sample Selection', 'Sample selection', 'Chooses which samples, pairs or negatives to train on.'],
+      ['Time-Series Decomposition', 'Time-series decomposition', 'Splits a series into parts, such as frequency bands or shared and sample-specific relations.'],
+      ['Input Space Transformation', 'Input space transformation', 'Recasts the input in another form, such as images, tokens or frequency components.']]],
+    ['Increasing quantity', '3.2', [
+      ['Random Augmentation', 'Random augmentation', 'Perturbs the data at random, for example by cropping, masking or mixing.'],
+      ['Policy-Based Augmentation', 'Policy-based augmentation', 'Chooses augmentations by explicit criteria instead of at random.'],
+      ['Generation and Curation', 'Generation and curation', 'Generates new samples, or collects and annotates larger training sets.']]]]},
+  {id: 'neural', name: 'Neural architectural', heading: 'Neural Architectural', field: '#007a5e', about: 'Designs or extends the network architecture.', parts: [
+    ['', '4.1', [
+      ['Task-Adaptive Submodules', 'Task-adaptive submodules', 'Adds modules that adapt the network to several downstream tasks.']]],
+    ['General temporal modeling', '4.2', [
+      ['Long-Term Modeling', 'Long-term', 'Widens the receptive field so that distant time steps can be combined.'],
+      ['Multi-Resolution Modeling', 'Multi-resolution', 'Represents temporal patterns at several scales.'],
+      ['Inter-Variable Modeling', 'Inter-variable', 'Models the relations between variables or channels.'],
+      ['Frequency-Aware Modeling', 'Frequency-aware', 'Uses the spectral structure of the series inside the network.']]],
+    ['Auxiliary feature extraction', '4.3', [
+      ['Shapelet and Motif Feature Modeling', 'Shapelets and motifs', 'Represents a series by its characteristic subsequences.'],
+      ['Contextual Modeling and LLM Alignment', 'Context and LLM alignment', 'Brings in context from other modalities, graphs or language models.']]],
+    ['Continuous and irregular time series', '4.4', [
+      ['Neural Differential Equations', 'Neural differential equations', 'Describes the hidden state as continuous-time dynamics.'],
+      ['Implicit Neural Representations', 'Implicit neural representations', 'Encodes a series as a function from time to value.'],
+      ['Auxiliary Networks', 'Auxiliary networks', 'Adds components that handle missing or irregularly spaced observations.']]]]},
+  {id: 'learning', name: 'Learning-focused', heading: 'Learning-Focused', field: '#2352ad', about: 'Designs the learning objective.', parts: [
+    ['', '5.1', [
+      ['Task-Adaptive Losses', 'Task-adaptive losses', 'Shapes the loss around the downstream tasks.']]],
+    ['Non-contrasting losses', '5.2', [
+      ['Input Reconstruction Learning', 'Input reconstruction', 'Learns by rebuilding the input.'],
+      ['Masked Prediction Learning', 'Masked prediction', 'Learns by predicting hidden parts of the input.'],
+      ['Customized Pretext Tasks', 'Customized pretext tasks', 'Learns from other self-supervised prediction problems, beyond reconstruction and masking.']]],
+    ['Contrasting losses, by type of consistency', '5.3', [
+      ['Subseries Consistency', 'Subseries', 'Pulls a series and its own subseries together.'],
+      ['Temporal Consistency', 'Temporal', 'Treats neighboring time steps or windows as similar.'],
+      ['Contextual Consistency', 'Contextual', 'Keeps a representation stable when its surrounding context changes.'],
+      ['Transformation Consistency', 'Transformation', 'Keeps a representation stable across augmented views.'],
+      ['Hierarchical and Cross-Scale Consistency', 'Hierarchical and cross-scale', 'Aligns representations across levels and time scales.'],
+      ['Cross-Domain and Multi-Task Consistency', 'Cross-domain and multi-task', 'Aligns representations across domains, modalities or tasks.']]]]}];
+const TASKS = ['Forecasting', 'Classification', 'Regression', 'Clustering', 'Segmentation', 'Anomaly Detection', 'Imputation', 'Retrieval'];
+const LATE_FIRST = ['NeurIPS', 'ICDM', 'CIKM', 'IJCAI', 'KDD', 'ICML', 'ICDE', 'ICLR', 'WWW', 'AAAI'];   // order within a year
+
+const $ = id => document.getElementById(id);
+const key = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const low = s => s.charAt(0) + s.slice(1).toLowerCase().replace('llm', 'LLM');
+const plural = n => `${n} ${n === 1 ? 'paper' : 'papers'}`;
+const group = id => TAXONOMY.find(g => g.id === id);
+const SUB = {};   // subcategory name -> {element, section, about}
+for (const g of TAXONOMY) for (const [, section, subs] of g.parts) for (const [name, , about] of subs) SUB[name] = {el: g.id, section, about};
+/* build DOM nodes; text is always inserted as text, never as HTML */
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k in e && k !== 'style' ? e[k] = v : e.setAttribute(k, v);
+  e.append(...kids.flat().filter(k => k != null && k !== ''));
+  return e;
+}
+const marker = el => h('span', {className: 'm ' + el, style: `--c:var(--${el})`});
+
+/* ---------- reading the README ---------- */
+function tables(md) {
+  const out = []; let h2 = '', h3 = '', cur = null;
+  for (const line of md.split(/\r?\n/)) {
+    const t = line.match(/^(#{2,3})\s+(.*)/);
+    if (t) { if (t[1].length === 2) { h2 = t[2]; h3 = ''; } else h3 = t[2]; cur = null; continue; }
+    if (!line.startsWith('|')) { cur = null; continue; }
+    const cells = line.trim().split(/(?<!\\)\|/).slice(1, -1).map(c => c.trim().replace(/\\\|/g, '|'));
+    if (!cur) { out.push(cur = {h2, h3, cols: cells.map(c => c.replace(/\*/g, '')), rows: []}); continue; }
+    if (!/^:?-+:?$/.test(cells[0])) cur.rows.push(cells);
+  }
+  return out;
+}
+function link(cell) {   // "[Title](url)", with or without an empty "[](url)" in front
+  const m = cell.match(/\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)\s*$/);
+  return m ? {title: m[1].trim(), url: m[2]} : {title: cell, url: ''};
+}
+function papersFrom(tabs, meta) {
+  const labels = new Map(Object.entries(meta).map(([t, m]) => [key(t), m])), all = new Map();
+  for (const t of tabs) {
+    const g = t.h2.startsWith('Research Papers') && TAXONOMY.find(g => t.h3.startsWith(g.heading));
+    if (!g) continue;
+    for (const [year, cell, venue] of t.rows) {
+      const {title, url} = link(cell), k = key(title), m = labels.get(k) || {}, sub = (m.sub || []).filter(s => SUB[s]);
+      if (!all.has(k)) all.set(k, {title, url, year: +year, venue, el: [...new Set(sub.map(s => SUB[s].el))], sub, tasks: m.tasks || [], mod: m.modality || [], arxiv: m.arxiv, code: m.code, ref: m.ref});
+      const p = all.get(k); if (!p.el.includes(g.id)) p.el.push(g.id);
+    }
+  }
+  const order = TAXONOMY.map(g => g.id);
+  for (const p of all.values()) { p.el.sort((a, b) => order.indexOf(a) - order.indexOf(b)); p.text = key([p.title, p.venue, p.year, ...p.sub, ...p.tasks, ...p.mod].join(' ')); }
+  return [...all.values()];
+}
+
+/* ---------- filters ---------- */
+let P = [], YEARS = [];
+const NONE = {q: '', el: '', sub: '', year: '', venue: '', mod: '', code: '', later: '', tasks: []}, F = {...NONE};
+const TEST = {
+  q: (p, v) => key(v).split(' ').every(w => p.text.includes(w)), el: (p, v) => p.el.includes(v), sub: (p, v) => p.sub.includes(v), year: (p, v) => p.year === +v,
+  venue: (p, v) => p.venue === v, mod: (p, v) => p.mod.includes(v), code: p => !!p.code, later: p => !p.ref, tasks: (p, v) => v.every(t => p.tasks.includes(t))};
+const active = k => k === 'tasks' ? F.tasks.length > 0 : !!F[k];
+const pass = (p, ...skip) => Object.keys(TEST).every(k => !active(k) || skip.includes(k) || TEST[k](p, F[k]));
+function set(changes) {
+  Object.assign(F, changes);
+  if (changes.sub) F.el = ''; if (changes.el) F.sub = '';
+  render();
+}
+const WIDE = matchMedia('(min-width:1180px)'), PHONE = matchMedia('(max-width:560px)');
+const go = el => el.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+
+const toList = () => scrollTo({top: $('bar').getBoundingClientRect().bottom + scrollY, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+
+/* ---------- the map: subcategory by year ---------- */
+const rows = [], groups = []; let last = 'data';
+function buildMap() {
+  const map = $('map'); map.style.setProperty('--n', YEARS.length);
+  const short = y => `’${String(y).slice(2)}`;
+  for (const g of TAXONOMY) {
+    const pick = filter => {   // the same choice again takes it back
+      const same = Object.keys(filter).every(k => F[k] === filter[k]) && (filter.year || !F.year);
+      set(same ? {el: '', sub: '', year: ''} : {year: '', ...filter});
+    };
+    const total = h('span'), name = h('button', {type: 'button', className: 'name', title: g.about, onclick: () => pick({el: g.id})}, h('span', {}, g.name), h('small', {}, marker(g.id), total));
+    const bars = YEARS.map(y => { const b = h('b'), i = h('i'); return {b, i, box: h('button', {type: 'button', className: 'bar', tabIndex: -1, onclick: () => pick({el: g.id, year: String(y)})}, b, i, h('span', {}, short(y)))}; });
+    const list = h('div', {className: 'rows'}, h('div', {className: 'row yrs', 'aria-hidden': 'true'}, h('span'), YEARS.map(y => h('span', {}, short(y))), h('span', {className: 't'}, 'All')));
+    for (const [part, section, subs] of g.parts) {
+      if (part) list.append(h('h3', {}, `${part}, §${section}`));
+      for (const [sub, label, about] of subs) {
+        const l = h('button', {type: 'button', className: 'l', title: `${sub}. ${about}`, 'aria-label': sub, onclick: () => pick({sub})}, label);
+        const cells = YEARS.map(y => h('button', {type: 'button', className: 'c', tabIndex: -1, onclick: () => pick({sub, year: String(y)})})), t = h('span', {className: 't'});
+        list.append(h('div', {className: 'row'}, l, cells, t)); rows.push({sub, l, cells, t});
+      }
+    }
+    const box = h('div', {className: 'g', style: `--c:var(--${g.id});--t:var(--${g.id}-t);--f:${g.field}`}, h('div', {className: 'head row'}, name, bars.map(b => b.box), h('span', {className: 't'})), list);
+    if (g.id === 'data') box.append(h('p', {className: 'note'}, 'This is Table 2 of the survey, kept up to date. ', h('span', {className: 'long'}, 'Each number counts the papers of one subcategory and year. Select a number, a row or a colored block to list them. The numbers follow the filters below, and a paper counts in every subcategory it contributes to.'), h('span', {className: 'tap'}, 'Tap a block to open its subcategories.')));
+    map.append(box); groups.push({g, box, name, total, bars});
+  }
+}
+function paintMap() {
+  const pool = P.filter(p => pass(p, 'el', 'sub', 'year'));
+  const byYear = list => YEARS.map(y => list.filter(p => p.year === y).length);
+  const heads = groups.map(r => { const hit = pool.filter(p => p.el.includes(r.g.id)); return [r, hit.length, byYear(hit)]; }), top = Math.max(1, ...heads.flatMap(x => x[2]));
+  const open = F.el || (F.sub && SUB[F.sub].el) || (PHONE.matches ? '' : last); if (open) last = open;
+  for (const [r, sum, ns] of heads) {
+    r.box.classList.toggle('open', r.g.id === open); r.total.textContent = plural(sum); r.name.setAttribute('aria-pressed', F.el === r.g.id);
+    ns.forEach((n, i) => {
+      const {b, i: bar, box} = r.bars[i]; b.textContent = n || ''; bar.style.height = (n ? Math.max(2, 42 * n / top) : 0) + 'px'; box.disabled = !n;
+      box.title = n ? `${plural(n)}: ${r.g.name}, ${YEARS[i]}` : ''; box.setAttribute('aria-label', box.title); box.classList.toggle('on', F.el === r.g.id && F.year === String(YEARS[i]));
+    });
+  }
+  for (const r of rows) {
+    const hit = pool.filter(p => p.sub.includes(r.sub)), on = F.sub === r.sub;
+    r.l.setAttribute('aria-pressed', on); r.t.textContent = hit.length || '';
+    byYear(hit).forEach((n, i) => {
+      const c = r.cells[i]; c.textContent = n || ''; c.disabled = !n; c.title = n ? `${plural(n)}: ${r.sub}, ${YEARS[i]}` : ''; c.setAttribute('aria-label', c.title);
+      c.className = 'c' + (n ? ' v' + (n > 7 ? 5 : n > 4 ? 4 : n > 2 ? 3 : n) : '') + (on && F.year === String(YEARS[i]) ? ' on' : '');
+    });
+  }
+}
+
+/* ---------- controls and list ---------- */
+function option(v, field, label = v) {
+  const n = P.filter(p => pass(p, field, ...(field === 'sub' ? ['el'] : [])) && TEST[field](p, v)).length;
+  return n || F[field] === String(v) ? h('option', {value: v}, `${label} (${n})`) : '';
+}
+function choices(id, any, ...options) { const el = $(id); el.replaceChildren(h('option', {value: ''}, any), ...options.flat().filter(Boolean)); el.value = F[id]; }
+function hilite(text) {
+  const ws = key(F.q).split(' ').filter(w => w.length > 1); if (!ws.length) return [text];
+  return text.split(new RegExp(`(${ws.join('|')})`, 'ig')).map((s, i) => i % 2 ? h('mark', {}, s) : s);
+}
+function item(p) {
+  const bare = p.el.filter(e => !p.sub.some(s => SUB[s].el === e));   // under this element in the README, without a subcategory
+  const tags = [...p.sub.map(s => [s, SUB[s].el, {sub: s}]), ...bare.map(e => [group(e).name, e, {el: e}])];
+  const other = p.mod.filter(m => m !== 'Time series').map(m => m.toLowerCase());
+  return h('li', {}, h('span', {className: 'v'}, p.venue),
+    p.url ? h('a', {className: 'p', href: p.url}, hilite(p.title)) : h('span', {className: 'p'}, hilite(p.title)),
+    h('div', {className: 'tags'}, tags.map(([t, e, f]) => h('button', {type: 'button', onclick: () => { set({year: '', ...f}); toList(); }}, marker(e), low(t)))),
+    h('div', {className: 'k'}, p.tasks.length ? low(p.tasks.join(', ')) : 'Tasks not labeled yet', other.length ? ` on ${other.join(' and ')}` : ''),
+    h('div', {className: 'x'}, p.arxiv ? h('a', {href: `https://arxiv.org/abs/${encodeURIComponent(p.arxiv)}`}, 'arXiv') : '', /^https:\/\//.test(p.code || '') ? h('a', {href: p.code}, 'Code') : ''));
+}
+let shown = [];
+function render() {
+  paintMap();
+  choices('sub', 'Any subcategory', TAXONOMY.map(g => { const o = g.parts.flatMap(([, , subs]) => subs.map(([s]) => option(s, 'sub', low(s)))).filter(Boolean); return o.length ? h('optgroup', {label: g.name}, o) : ''; }));
+  choices('venue', 'Any venue', [...new Set(P.map(p => p.venue))].sort((a, b) => a.localeCompare(b)).map(v => option(v, 'venue')));
+  choices('year', 'Any year', [...YEARS].reverse().map(y => option(y, 'year')));
+  choices('mod', 'Any data type', ['Time series', 'Video', 'Audio'].map(m => option(m, 'mod')));
+  if ($('q').value !== F.q) $('q').value = F.q;
+  $('code').checked = !!F.code; $('later').checked = !!F.later;
+  const now = P.filter(p => pass(p)), focus = document.activeElement?.dataset?.task;
+  $('tasks').replaceChildren(h('span', {}, 'Evaluated on'), ...TASKS.map(t => {
+    const on = F.tasks.includes(t), n = now.filter(p => p.tasks.includes(t)).length;
+    return h('button', {type: 'button', 'data-task': t, 'aria-pressed': on, disabled: !on && !n, onclick: () => set({tasks: on ? F.tasks.filter(x => x !== t) : [...F.tasks, t]})}, low(t), ' ', h('small', {}, n));
+  }));
+  if (focus) $('tasks').querySelector(`[data-task="${focus}"]`)?.focus();
+
+  const late = p => { const i = LATE_FIRST.indexOf(p.venue); return i < 0 ? 99 : i; };
+  shown = now.sort((a, b) => b.year - a.year || late(a) - late(b) || a.venue.localeCompare(b.venue) || a.title.localeCompare(b.title));
+  $('n').textContent = shown.length === P.length ? plural(P.length) : `${shown.length} of ${plural(P.length)}`;
+  const chip = (label, off) => h('button', {type: 'button', 'aria-label': `Remove filter: ${label}`, onclick: () => set(off)}, label);
+  const text = {q: `“${F.q}”`, el: F.el && group(F.el).name, sub: F.sub && low(F.sub), code: 'With code', later: 'Added after the survey'};
+  $('chips').replaceChildren(...Object.keys(TEST).filter(k => active(k) && k !== 'tasks').map(k => chip(text[k] || F[k], {[k]: ''})), ...F.tasks.map(t => chip(low(t), {tasks: F.tasks.filter(x => x !== t)})));
+  $('clear').hidden = !Object.keys(TEST).some(active); $('copy').hidden = !shown.length;
+
+  const d = $('def'), s = SUB[F.sub], g = group(s ? s.el : F.el); d.hidden = !g;
+  if (g) d.replaceChildren(h('b', {}, s ? F.sub : `${g.name} approaches`), s ? ` (${g.name.toLowerCase()}, §${s.section} of the survey). ${s.about}` : `. ${g.about}`);
+  const hidden = F.tasks.length ? P.filter(p => !p.tasks.length && pass(p, 'tasks')).length : 0;
+  $('gap').hidden = !hidden; $('gap').textContent = `${plural(hidden)} without task labels ${hidden === 1 ? 'is' : 'are'} left out here.`;
+
+  const out = $('out'); out.replaceChildren();
+  if (!shown.length) out.append(h('p', {className: 'def'}, 'No paper matches all of these filters. Remove one to see more.'));
+  for (const y of new Set(shown.map(p => p.year))) {
+    const list = shown.filter(p => p.year === y);
+    out.append(h('section', {className: 'yr'}, h('h2', {}, String(y), h('small', {}, plural(list.length))), h('ul', {}, list.map(item))));
+  }
+  if (window.top === window) {   // on the public site, keep the filters in the address so that a view can be shared
+    const u = new URLSearchParams(Object.keys(TEST).filter(active).map(k => [k, k === 'tasks' ? F.tasks.join(',') : F[k]])).toString();
+    try { history.replaceState(null, '', location.pathname + (u ? '?' + u : '') + location.hash); } catch {}
+  }
+}
+async function copy(text, btn) {
+  const old = btn.dataset.old ||= btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch { btn.textContent = 'Copying is blocked here'; }
+  setTimeout(() => btn.textContent = old, 1800);
+}
+
+/* ---------- surveys, open challenges, glossary ---------- */
+function fill(box, tabs, filter = '') {
+  box.replaceChildren();
+  for (const t of tabs) {
+    const yearAt = t.cols.indexOf('Year'), rs = t.rows.map(c => ({...link(c[0]), rest: c.slice(1), year: +c[yearAt] || 0}))
+      .filter(r => key(filter).split(' ').every(w => key([r.title, ...r.rest].join(' ')).includes(w))).sort((a, b) => b.year - a.year);
+    if (rs.length) box.append(h('h3', {}, t.h3), h('table', {}, h('thead', {}, h('tr', {}, t.cols.map(c => h('th', {scope: 'col'}, c)))),
+      h('tbody', {}, rs.map(r => h('tr', {}, h('td', {}, r.url ? h('a', {href: r.url}, r.title) : r.title), r.rest.map(c => h('td', {}, c)))))));
+  }
+  if (!box.children.length) box.append(h('p', {className: 'def'}, 'Nothing matches this search.'));
+}
+
+/* ---------- views and start ---------- */
+const VIEWS = ['papers', 'surveys', 'open-challenges', 'about'];
+function route() {
+  const hash = location.hash.slice(1), v = VIEWS.includes(hash) ? hash : 'papers';
+  for (const x of VIEWS) $('v-' + x).hidden = x !== v;
+  for (const a of document.querySelectorAll('.tabs a')) a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+}
+async function first(urls, read) { for (const u of urls) try { const r = await fetch(u); if (r.ok) return await read(r); } catch {} }
+async function start() {
+  const [md, meta] = await Promise.all([first(README, r => r.text()), first(['data/metadata.json'], r => r.json())]);
+  if (!md) { $('status').textContent = 'The list could not be loaded. Please open the GitHub page instead.'; return; }
+  const tabs = tables(md); P = papersFrom(tabs, meta || {});
+  const seen = P.map(p => p.year); for (let y = Math.min(...seen); y <= Math.max(...seen); y++) YEARS.push(y);
+  $('count').textContent = plural(P.length);
+  const upto = md.match(/^## Research Papers.*?Update:\s*([^)]+)\)/m); if (upto) $('upto').textContent = ` Updated through ${upto[1].trim()}.`;
+  const reviewed = P.filter(p => p.ref).length; if (reviewed) $('inref').textContent = `${reviewed} reviewed`;
+
+  const u = new URLSearchParams(window.top === window ? location.search : '');
+  for (const k of Object.keys(TEST)) if (u.get(k)) F[k] = k === 'tasks' ? u.get(k).split(',').filter(t => TASKS.includes(t)) : u.get(k);
+  F.venue = P.find(p => p.venue.toLowerCase() === F.venue.toLowerCase())?.venue || '';
+  if (!SUB[F.sub]) F.sub = ''; if (!group(F.el)) F.el = ''; if (!YEARS.includes(+F.year)) F.year = ''; if (!P.some(p => p.mod.includes(F.mod))) F.mod = '';
+
+  buildMap(); render();
+  const surveys = tabs.filter(t => t.h2.startsWith('Related Surveys')); fill($('t-surveys'), surveys); fill($('t-challenges'), tabs.filter(t => t.h2.startsWith('Relevant Studies')));
+  $('sq').addEventListener('input', e => fill($('t-surveys'), surveys, e.target.value));
+  $('repos').append(...(md.split(/^## Neighbor Repositories/m)[1] || '').split('\n').map(l => l.match(/^- (https:\/\/github\.com\/(\S+))/)).filter(Boolean).map(m => h('li', {}, h('a', {href: m[1]}, m[2]))));
+  $('glossary').append(...TAXONOMY.flatMap(g => [h('h3', {}, `${g.name} approaches`), h('dl', {}, g.parts.flatMap(([, , subs]) => subs.flatMap(([s, , about]) => [h('dt', {}, marker(g.id), low(s)), h('dd', {}, about)])))]));
+
+  $('bar').addEventListener('submit', e => e.preventDefault());
+  let wait; $('q').addEventListener('input', e => { clearTimeout(wait); wait = setTimeout(() => set({q: e.target.value.trim()}), 120); });
+  for (const id of ['sub', 'venue', 'year', 'mod']) $(id).addEventListener('change', e => set({[id]: e.target.value}));
+  for (const id of ['code', 'later']) $(id).addEventListener('change', e => set({[id]: e.target.checked ? '1' : ''}));
+  $('clear').addEventListener('click', () => set({...NONE}));
+  $('copy').addEventListener('click', e => copy(shown.map(p => `- [${p.title}](${p.url}), ${p.venue} ${p.year}`).join('\n'), e.target));
+  $('cite').addEventListener('click', e => copy($('bib').textContent, e.target));
+  $('up').addEventListener('click', () => go(WIDE.matches ? $('map') : $('bar')));
+  const seenBar = new IntersectionObserver(([e]) => { $('up').hidden = e.isIntersecting || e.boundingClientRect.top > 0; }); seenBar.observe($('bar'));
+  PHONE.addEventListener('change', paintMap);
+  $('status').remove(); addEventListener('hashchange', () => { route(); scrollTo(0, 0); }); route();
+}
+start();
+}
+</script>
+</body>
+</html>
