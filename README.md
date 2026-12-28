@@ -5,7 +5,7 @@ This repository is intended to help readers interested in learning universal rep
 Since the paper has been accepted by ACM Computing Surveys as the definitive version of record, we will update this repository regularly, in line with top-tier conference publication cycles, to keep it up to date _through **NeurIPS 2026**_. 
 After that, if your paper is missing or you have other requests, please open an issue, submit a pull request, or contact patara.t@kaist.ac.kr
 
-> Next Batch: IJCAI 2025, ICDM 2025, ICDE 2025, CIKM 2025, KDD 2025, ICML 2025, NeurIPS 2025 → NeurIPS 2026.
+> Latest Batch: IJCAI 2025, ICDM 2025, ICDE 2025, CIKM 2025, KDD 2025, ICML 2025, NeurIPS 2025 → NeurIPS 2026.
 
 ![time-series representation learning framework](https://github.com/user-attachments/assets/8285d348-752c-430e-9815-b8f13bf5fa41)
 
@@ -132,7 +132,7 @@ After that, if your paper is missing or you have other requests, please open an 
 | [A Survey on Protein Representation Learning: Retrospect and Prospect](https://arxiv.org/abs/2301.00813)                                                                                    | Westlake University               | arXiv                           | 2023     |
 
 
-## Research Papers (Latest Update: NeurIPS 2024)
+## Research Papers (Latest Update: NeurIPS 2026)
 
 ### Data-Centric Approaches
 ![examples of data-centric approaches](https://github.com/user-attachments/assets/7f452a09-b273-4b19-998f-c349d7376e49)
@@ -178,6 +178,38 @@ After that, if your paper is missing or you have other requests, please open an 
 | 2025 | [](https://arxiv.org/abs/2412.20790)[Frequency-Masked Embedding Inference: A Non-Contrastive Approach for Time Series Representation Learning](https://arxiv.org/abs/2412.20790)     | AAAI |
 | 2025 | [](https://dl.acm.org/doi/10.1145/3696410.3714931)[Learning Disentangled Representation for Multi-Modal Time-Series Sensing Signals](https://dl.acm.org/doi/10.1145/3696410.3714931) | WWW  |
 | 2025 | [](https://openreview.net/forum?id=1CLzLXSFNn)[TimeMixer++: A General Time Series Pattern Machine for Universal Predictive Analysis](https://openreview.net/forum?id=1CLzLXSFNn)     | ICLR |
+| 2025 | [](https://dl.acm.org/doi/10.1145/3711896.3736952)[FAT: Frequency-Aware Pretraining for Enhanced Time-Series Representation Learning](https://dl.acm.org/doi/10.1145/3711896.3736952) | KDD |
+| 2025 | [](https://dl.acm.org/doi/10.1145/3711896.3736969)[FreRA: A Frequency-Refined Augmentation for Contrastive Learning on Time Series Classification](https://dl.acm.org/doi/10.1145/3711896.3736969) | KDD |
+| 2025 | [](https://openreview.net/forum?id=nOv6z9RHA5)[Bridging Time and Linguistics: LLMs as Time Series Analyzer through Symbolization and Segmentation](https://openreview.net/forum?id=nOv6z9RHA5) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=r2GebY4MnU)[EgoDTM: Towards 3D-Aware Egocentric Video-Language Pretraining](https://openreview.net/forum?id=r2GebY4MnU) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=LwPjJHVWSn)[Learning Without Augmenting: Unsupervised Time Series Representation Learning via Frame Projections](https://openreview.net/forum?id=LwPjJHVWSn) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=TrHeq0yFhv)[SensorLM: Learning the Language of Wearable Sensors](https://openreview.net/forum?id=TrHeq0yFhv) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=xB1ZNgq0Xp)[Synthetic Series-Symbol Data Generation for Time Series Foundation Models](https://openreview.net/forum?id=xB1ZNgq0Xp) | NeurIPS |
+| 2026 | [](https://ojs.aaai.org/index.php/AAAI/article/view/39545)[Beyond Observations: Reconstruction Error-Guided Irregularly Sampled Time Series Representation Learning](https://ojs.aaai.org/index.php/AAAI/article/view/39545) | AAAI |
+| 2026 | [](https://ojs.aaai.org/index.php/AAAI/article/view/39517)[Dynamic Semantic Tokenization for Time Series via Elastic Sampling on Physics-aware Perception](https://ojs.aaai.org/index.php/AAAI/article/view/39517) | AAAI |
+| 2026 | [](https://openreview.net/forum?id=5M1YOW3bRq)[A foundation model with multi-variate parallel attention to generate neuronal activity](https://openreview.net/forum?id=5M1YOW3bRq) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=vTLmHAkoIW)[AutoDA-Timeseries: Automated Data Augmentation for Time Series](https://openreview.net/forum?id=vTLmHAkoIW) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=MFuM9KAEYc)[AVEX: What Matters for Animal Vocalization Encoding](https://openreview.net/forum?id=MFuM9KAEYc) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=pXw0uRTSKT)[Can we generate portable representations for clinical time series data using LLMs?](https://openreview.net/forum?id=pXw0uRTSKT) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=a1zBg9cBvt)[Language in the Flow of Time: Time-Series-Paired Texts Weaved into a Unified Temporal Narrative](https://openreview.net/forum?id=a1zBg9cBvt) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=TwrgmA1tw0)[Rating Quality of Diverse Time Series Data by Meta-learning from LLM Judgment](https://openreview.net/forum?id=TwrgmA1tw0) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=5YXccEP6uc)[SciTS: Scientific Time Series Understanding and Generation with LLMs](https://openreview.net/forum?id=5YXccEP6uc) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=JF4045xnhl)[A robust PPG foundation model using multimodal physiological supervision](https://openreview.net/forum?id=JF4045xnhl) | ICML |
+| 2026 | [](https://openreview.net/forum?id=i8FO7f2OYJ)[One Batch Is Enough: A Unified Dataset Condensation Framework for General Time Series Analysis](https://openreview.net/forum?id=i8FO7f2OYJ) | ICML |
+| 2026 | [](https://openreview.net/forum?id=rlVGCyjqnt)[OSF: On Pre-training and Scaling of Sleep Foundation Models](https://openreview.net/forum?id=rlVGCyjqnt) | ICML |
+| 2026 | [](https://openreview.net/forum?id=hTT0nkTaM3)[ProSAR: Prototype-Guided Semantic Augmentation and Refinement for Time Series Contrastive Learning](https://openreview.net/forum?id=hTT0nkTaM3) | ICML |
+| 2026 | [](https://openreview.net/forum?id=9wpwfSJCp9)[SleepLM: Natural-Language Intelligence for Human Sleep](https://openreview.net/forum?id=9wpwfSJCp9) | ICML |
+| 2026 | [](https://openreview.net/forum?id=uUnIAtZUfX)[TimeOmni-VL: Unified Models for Time Series Understanding and Generation](https://openreview.net/forum?id=uUnIAtZUfX) | ICML |
+| 2026 | [](https://dl.acm.org/doi/10.1145/3770855.3818881)[CAP: Towards PPG Universal Representation Learning with Patient-level Supervision](https://dl.acm.org/doi/10.1145/3770855.3818881) | KDD |
+| 2026 | [](https://www.ijcai.org/proceedings/2026/320)[Frequency-Aware Augmentation and Alignment for Time Series Contrastive Learning](https://www.ijcai.org/proceedings/2026/320) | IJCAI |
+| 2026 | [](https://openreview.net/forum?id=G4z36ToJi1)[AnyMo: Geometry-Aware Setup-Agnostic Modeling of Human Motion in the Wild](https://openreview.net/forum?id=G4z36ToJi1) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=QoM8XcqNiY)[Empowering Time Series Analysis with Large-Scale Multimodal Pretraining](https://openreview.net/forum?id=QoM8XcqNiY) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=QPKvNhibb1)[Entropy Guided Dynamic Patch Segmentation for Time Series Transformers](https://openreview.net/forum?id=QPKvNhibb1) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=SxWZ7KJ3KP)[GlucoFM: A Dual-Stream Foundation Model for Continuous Glucose Monitoring](https://openreview.net/forum?id=SxWZ7KJ3KP) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=tIKjiGlxPz)[LogSig-SSM: Time-Series Modelling with Multi-Scale Log-Signature Compression for State-Space Models](https://openreview.net/forum?id=tIKjiGlxPz) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=pexLx2W7yd)[Rethinking Time Series Tokenization from a Frequency Perspective](https://openreview.net/forum?id=pexLx2W7yd) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=urL7kBfWB5)[TS-ICL: A Flexible Time-Indexed Foundation Model for Time Series via In-Context Learning](https://openreview.net/forum?id=urL7kBfWB5) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=jI3LzITbpM)[TSQAgent: Rating Time Series Data Quality via Dedicated Agentic Reasoning](https://openreview.net/forum?id=jI3LzITbpM) | NeurIPS |
 
 
 ### Neural Architectural Approaches
@@ -266,6 +298,73 @@ After that, if your paper is missing or you have other requests, please open an 
 | 2025 | [](https://dl.acm.org/doi/10.1145/3696410.3714931)[Learning Disentangled Representation for Multi-Modal Time-Series Sensing Signals](https://dl.acm.org/doi/10.1145/3696410.3714931) | WWW  |
 | 2025 | [](https://openreview.net/forum?id=1CLzLXSFNn)[TimeMixer++: A General Time Series Pattern Machine for Universal Predictive Analysis](https://openreview.net/forum?id=1CLzLXSFNn)     | ICLR |
 | 2025 | [](https://openreview.net/forum?id=MZDdTzN6Cy)[TVNet: A Novel Time Series Analysis Method Based on Dynamic Convolution and 3D-Variation](https://openreview.net/forum?id=MZDdTzN6Cy) | ICLR |
+| 2025 | [](https://doi.org/10.1109/icde65448.2025.00334)[BIGCity: A Universal Spatiotemporal Model for Unified Trajectory and Traffic State Data Analysis](https://doi.org/10.1109/icde65448.2025.00334) | ICDE |
+| 2025 | [](https://doi.org/10.1109/icde65448.2025.00160)[DIFFODE: Neural ODE with Differentiable Hidden State for Irregular Time Series Analysis](https://doi.org/10.1109/icde65448.2025.00160) | ICDE |
+| 2025 | [](https://openreview.net/forum?id=DtVVltU1ak)[Beyond Sensor Data: Foundation Models of Behavioral Data from Wearables Improve Health Predictions](https://openreview.net/forum?id=DtVVltU1ak) | ICML |
+| 2025 | [](https://openreview.net/forum?id=yaI2ZYFmeD)[EEG-Language Pretraining for Highly Label-Efficient Clinical Phenotyping](https://openreview.net/forum?id=yaI2ZYFmeD) | ICML |
+| 2025 | [](https://openreview.net/forum?id=gqZO3eSZRy)[Galileo: Learning Global & Local Features of Many Remote Sensing Modalities](https://openreview.net/forum?id=gqZO3eSZRy) | ICML |
+| 2025 | [](https://openreview.net/forum?id=nBgQ66iEUu)[Hi-Patch: Hierarchical Patch GNN for Irregular Multivariate Time Series](https://openreview.net/forum?id=nBgQ66iEUu) | ICML |
+| 2025 | [](https://openreview.net/forum?id=TpP47EH1xG)[LAST SToP for Modeling Asynchronous Time Series](https://openreview.net/forum?id=TpP47EH1xG) | ICML |
+| 2025 | [](https://openreview.net/forum?id=SaKPKyjDp6)[Time Series Representations with Hard-Coded Invariances](https://openreview.net/forum?id=SaKPKyjDp6) | ICML |
+| 2025 | [](https://dl.acm.org/doi/10.1145/3711896.3737171)[Unleashing The Power of Pre-Trained Language Models for Irregularly Sampled Time Series](https://dl.acm.org/doi/10.1145/3711896.3737171) | KDD |
+| 2025 | [](https://www.ijcai.org/proceedings/2025/734)[General Incomplete Time Series Analysis via Patch Dropping Without Imputation](https://www.ijcai.org/proceedings/2025/734) | IJCAI |
+| 2025 | [](https://www.ijcai.org/proceedings/2025/1027)[ImputeINR: Time Series Imputation via Implicit Neural Representations for Disease Diagnosis with Missing Data](https://www.ijcai.org/proceedings/2025/1027) | IJCAI |
+| 2025 | [](https://dl.acm.org/doi/10.1145/3746252.3760805)[Modeling Irregular Astronomical Time Series with Neural Stochastic Delay Differential Equations](https://dl.acm.org/doi/10.1145/3746252.3760805) | CIKM |
+| 2025 | [](https://openreview.net/forum?id=05cVmYJJnb)[BrainMoE: Cognition Joint Embedding via Mixture-of-Expert Towards Robust Brain Foundation Model](https://openreview.net/forum?id=05cVmYJJnb) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=nOv6z9RHA5)[Bridging Time and Linguistics: LLMs as Time Series Analyzer through Symbolization and Segmentation](https://openreview.net/forum?id=nOv6z9RHA5) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=sUjwDdyspc)[MotionBind: Multi-Modal Human Motion Alignment for Retrieval, Recognition, and Generation](https://openreview.net/forum?id=sUjwDdyspc) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=nfZmQgxyyN)[Rotary Masked Autoencoders are Versatile Learners](https://openreview.net/forum?id=nfZmQgxyyN) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=f0660KxvT2)[TRACE: Grounding Time Series in Context for Multimodal Embedding and Retrieval](https://openreview.net/forum?id=f0660KxvT2) | NeurIPS |
+| 2026 | [](https://ojs.aaai.org/index.php/AAAI/article/view/39965)[Role Hypergraph Contrastive Learning for Multivariate Time-Series Analysis](https://ojs.aaai.org/index.php/AAAI/article/view/39965) | AAAI |
+| 2026 | [](https://openreview.net/forum?id=5M1YOW3bRq)[A foundation model with multi-variate parallel attention to generate neuronal activity](https://openreview.net/forum?id=5M1YOW3bRq) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=pXw0uRTSKT)[Can we generate portable representations for clinical time series data using LLMs?](https://openreview.net/forum?id=pXw0uRTSKT) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=SFoDJZ1sSk)[DeNOTS: Stable Deep Neural ODEs for Time Series](https://openreview.net/forum?id=SFoDJZ1sSk) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=tooDJHBSvO)[DiffSDA: Unsupervised Diffusion Sequential Disentanglement Across Modalities](https://openreview.net/forum?id=tooDJHBSvO) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=PWM6FERWz9)[GTM: A General Time-series Model for Enhanced Representation Learning of Time-Series data](https://openreview.net/forum?id=PWM6FERWz9) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=iPAy5VpGQa)[HiMAE: Hierarchical Masked Autoencoders Discover Resolution-Specific Structure in Wearable Time Series](https://openreview.net/forum?id=iPAy5VpGQa) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=a1zBg9cBvt)[Language in the Flow of Time: Time-Series-Paired Texts Weaved into a Unified Temporal Narrative](https://openreview.net/forum?id=a1zBg9cBvt) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=1ifQzlETeG)[MindMix: A Multimodal Foundation Model for Auditory Perception Decoding via Deep Neural-Acoustic Alignment](https://openreview.net/forum?id=1ifQzlETeG) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=SbBX2dCw3y)[Multi-Scale Hypergraph Meets LLMs: Aligning Large Language Models for Time Series Analysis](https://openreview.net/forum?id=SbBX2dCw3y) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=EphTlUJ4XN)[PINFDiT: Energy-Based Physics-Informed Diffusion Transformers for General-purpose Time Series Tasks](https://openreview.net/forum?id=EphTlUJ4XN) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=5YXccEP6uc)[SciTS: Scientific Time Series Understanding and Generation with LLMs](https://openreview.net/forum?id=5YXccEP6uc) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=Mkjcuo6PN4)[Spike-based Digital Brain: a novel fundamental model for brain activity analysis](https://openreview.net/forum?id=Mkjcuo6PN4) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=N51nP3TBwR)[Stochastic Optimal Control for Continuous-Time fMRI Representation Learning](https://openreview.net/forum?id=N51nP3TBwR) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=Kw2mvnzCoc)[TSPulse: Tiny Pre-Trained Models with Disentangled Representations for Rapid Time-Series Analysis](https://openreview.net/forum?id=Kw2mvnzCoc) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=zHdKaF3ZM7)[Weight-Space Linear Recurrent Neural Networks](https://openreview.net/forum?id=zHdKaF3ZM7) | ICLR |
+| 2026 | [](https://doi.org/10.1109/icde65706.2026.00104)[FusAD: Time-Frequency Fusion with Adaptive Denoising for General Time Series Analysis](https://doi.org/10.1109/icde65706.2026.00104) | ICDE |
+| 2026 | [](https://openreview.net/forum?id=dDGxzaRkxO)[A Spiking Heterogeneous Harmonic Resonate-and-Fire State Space Model for Time Series](https://openreview.net/forum?id=dDGxzaRkxO) | ICML |
+| 2026 | [](https://openreview.net/forum?id=e6hVbhHEXh)[Efficient Neural Controlled Differential Equations via Attentive Kernel Smoothing](https://openreview.net/forum?id=e6hVbhHEXh) | ICML |
+| 2026 | [](https://openreview.net/forum?id=IXdjkxDXI0)[Generative Modeling of Irregular Time Series via SDE-Induced Continuous-Discrete Variational Inference](https://openreview.net/forum?id=IXdjkxDXI0) | ICML |
+| 2026 | [](https://openreview.net/forum?id=lNoaqrOXti)[Giving Sensors a Voice: Multimodal JEPA for Semantic Time-Series Embeddings](https://openreview.net/forum?id=lNoaqrOXti) | ICML |
+| 2026 | [](https://openreview.net/forum?id=t73XUJvyQr)[Latent Laplace Diffusion for Irregular Multivariate Time Series](https://openreview.net/forum?id=t73XUJvyQr) | ICML |
+| 2026 | [](https://openreview.net/forum?id=NsJUKcONFR)[ParalESN: Enabling parallel information processing in Reservoir Computing](https://openreview.net/forum?id=NsJUKcONFR) | ICML |
+| 2026 | [](https://openreview.net/forum?id=7sYtYeiJan)[PHALAR: Phasors for Learned Musical Audio Representations](https://openreview.net/forum?id=7sYtYeiJan) | ICML |
+| 2026 | [](https://openreview.net/forum?id=ILQGHFvEoo)[QuITE: Query-Based Irregular Time Series Embedding](https://openreview.net/forum?id=ILQGHFvEoo) | ICML |
+| 2026 | [](https://openreview.net/forum?id=e9hvlHlUas)[SleepMaMi: A Universal Sleep Foundation Model for Integrating Macro- and Micro-structures](https://openreview.net/forum?id=e9hvlHlUas) | ICML |
+| 2026 | [](https://openreview.net/forum?id=uUnIAtZUfX)[TimeOmni-VL: Unified Models for Time Series Understanding and Generation](https://openreview.net/forum?id=uUnIAtZUfX) | ICML |
+| 2026 | [](https://openreview.net/forum?id=ti6RAEh2ep)[TsLLM: Augmenting LLMs for General Time Series Understanding and Prediction](https://openreview.net/forum?id=ti6RAEh2ep) | ICML |
+| 2026 | [](https://openreview.net/forum?id=8f5JVzcFvA)[WaveSSM: Multiscale State-Space Models for Non-stationary Signal Attention](https://openreview.net/forum?id=8f5JVzcFvA) | ICML |
+| 2026 | [](https://openreview.net/forum?id=Dtue4WLYSk)[Zeus: Towards Tuning-Free Foundation Model for Time Series Analysis](https://openreview.net/forum?id=Dtue4WLYSk) | ICML |
+| 2026 | [](https://www.ijcai.org/proceedings/2026/272)[From Diversity to Uniformity: Cross-modal Time Series Modeling with Dependent Channel Grouping](https://www.ijcai.org/proceedings/2026/272) | IJCAI |
+| 2026 | [](https://www.ijcai.org/proceedings/2026/274)[H²SCAN: Adaptive Time Series Representation Learning via Heterogeneous Hypergraph Structure-aware Contrasts](https://www.ijcai.org/proceedings/2026/274) | IJCAI |
+| 2026 | [](https://dl.acm.org/doi/10.1145/3799682.3841069)[LIPTS: LLM-enhanced Time Series Interpolation and Prediction with Incomplete Data](https://dl.acm.org/doi/10.1145/3799682.3841069) | CIKM |
+| 2026 | [](https://openreview.net/forum?id=zGqWYYr0Vc)[Active Memory Feedback Loop for Fast–Slow Dynamics in Liquid Neural Networks](https://openreview.net/forum?id=zGqWYYr0Vc) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=G4z36ToJi1)[AnyMo: Geometry-Aware Setup-Agnostic Modeling of Human Motion in the Wild](https://openreview.net/forum?id=G4z36ToJi1) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=54rAPNnSej)[Brain-OF: An Omnifunctional Foundation Model for fMRI, EEG and MEG](https://openreview.net/forum?id=54rAPNnSej) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=ChfliH0uB0)[CORTEG: Foundation Models Enable Cross-Modality Representation Transfer from Scalp to Intracranial Brain Recordings](https://openreview.net/forum?id=ChfliH0uB0) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=QoM8XcqNiY)[Empowering Time Series Analysis with Large-Scale Multimodal Pretraining](https://openreview.net/forum?id=QoM8XcqNiY) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=QPKvNhibb1)[Entropy Guided Dynamic Patch Segmentation for Time Series Transformers](https://openreview.net/forum?id=QPKvNhibb1) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=gtk5eOWBxM)[Faithful Embeddings of Irregular and Asynchronous Data for Online Log-NCDEs](https://openreview.net/forum?id=gtk5eOWBxM) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=cZ5lAACl8V)[Frequency Domain Reservoir Computing](https://openreview.net/forum?id=cZ5lAACl8V) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=tIKjiGlxPz)[LogSig-SSM: Time-Series Modelling with Multi-Scale Log-Signature Compression for State-Space Models](https://openreview.net/forum?id=tIKjiGlxPz) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=FpnVbelG5q)[NOCE-Net: Representation Learning for Battery Operational Context via Nested Sequence Modelling](https://openreview.net/forum?id=FpnVbelG5q) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=jyIfuVt2UU)[Progressive Memory Transformer: Memory-Aware Attention for Time-Series](https://openreview.net/forum?id=jyIfuVt2UU) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=YOHVtj0IBk)[Raw-Routed Mixture of Adapters: A Causal Intervention for Routing Collapse in Time Series Foundation Models](https://openreview.net/forum?id=YOHVtj0IBk) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=pexLx2W7yd)[Rethinking Time Series Tokenization from a Frequency Perspective](https://openreview.net/forum?id=pexLx2W7yd) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=h8MZDdLCLA)[TIDES: Implicit Time-Awareness in Selective State Space Models](https://openreview.net/forum?id=h8MZDdLCLA) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=5xJlZgQDqJ)[TimeOperator: A Function-to-Function Approach to Time Series Modeling](https://openreview.net/forum?id=5xJlZgQDqJ) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=urL7kBfWB5)[TS-ICL: A Flexible Time-Indexed Foundation Model for Time Series via In-Context Learning](https://openreview.net/forum?id=urL7kBfWB5) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=5BWCy21RFh)[VCR: Learning Valid Contextual Representation for Incomplete Wearable Signals](https://openreview.net/forum?id=5BWCy21RFh) | NeurIPS |
 
 
 ### Learning-Focused Approaches
@@ -357,6 +456,60 @@ After that, if your paper is missing or you have other requests, please open an 
 | 2025 | [](https://arxiv.org/abs/2401.04979)[DualDynamics: Synergizing Implicit and Explicit Methods for Robust Irregular Time Series Analysis](https://arxiv.org/abs/2401.04979)            | AAAI |
 | 2025 | [](https://dl.acm.org/doi/10.1145/3696410.3714931)[Learning Disentangled Representation for Multi-Modal Time-Series Sensing Signals](https://dl.acm.org/doi/10.1145/3696410.3714931) | WWW  |
 | 2025 | [](https://openreview.net/forum?id=8zJRon6k5v)[Amortized Control of Continuous State Space Feynman-Kac Model for Irregular Time Series](https://openreview.net/forum?id=8zJRon6k5v)  | ICLR |
+| 2025 | [](https://openreview.net/forum?id=DtVVltU1ak)[Beyond Sensor Data: Foundation Models of Behavioral Data from Wearables Improve Health Predictions](https://openreview.net/forum?id=DtVVltU1ak) | ICML |
+| 2025 | [](https://openreview.net/forum?id=yaI2ZYFmeD)[EEG-Language Pretraining for Highly Label-Efficient Clinical Phenotyping](https://openreview.net/forum?id=yaI2ZYFmeD) | ICML |
+| 2025 | [](https://openreview.net/forum?id=gqZO3eSZRy)[Galileo: Learning Global & Local Features of Many Remote Sensing Modalities](https://openreview.net/forum?id=gqZO3eSZRy) | ICML |
+| 2025 | [](https://openreview.net/forum?id=v2G9HML7ep)[TimeDART: A Diffusion Autoregressive Transformer for Self-Supervised Time Series Representation](https://openreview.net/forum?id=v2G9HML7ep) | ICML |
+| 2025 | [](https://dl.acm.org/doi/10.1145/3711896.3736952)[FAT: Frequency-Aware Pretraining for Enhanced Time-Series Representation Learning](https://dl.acm.org/doi/10.1145/3711896.3736952) | KDD |
+| 2025 | [](https://dl.acm.org/doi/10.1145/3746252.3760801)[In-context Pre-trained Time-Series Foundation Models adapt to Unseen Tasks](https://dl.acm.org/doi/10.1145/3746252.3760801) | CIKM |
+| 2025 | [](https://doi.org/10.1109/icdm65498.2025.00090)[MTS-DMAE: Dual-Masked Autoencoder for Unsupervised Multivariate Time Series Representation Learning](https://doi.org/10.1109/icdm65498.2025.00090) | ICDM |
+| 2025 | [](https://openreview.net/forum?id=r2GebY4MnU)[EgoDTM: Towards 3D-Aware Egocentric Video-Language Pretraining](https://openreview.net/forum?id=r2GebY4MnU) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=LwPjJHVWSn)[Learning Without Augmenting: Unsupervised Time Series Representation Learning via Frame Projections](https://openreview.net/forum?id=LwPjJHVWSn) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=sUjwDdyspc)[MotionBind: Multi-Modal Human Motion Alignment for Retrieval, Recognition, and Generation](https://openreview.net/forum?id=sUjwDdyspc) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=nfZmQgxyyN)[Rotary Masked Autoencoders are Versatile Learners](https://openreview.net/forum?id=nfZmQgxyyN) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=2DAvXR77xh)[Self-supervised Learning of Echocardiographic Video Representations via Online Cluster Distillation](https://openreview.net/forum?id=2DAvXR77xh) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=TrHeq0yFhv)[SensorLM: Learning the Language of Wearable Sensors](https://openreview.net/forum?id=TrHeq0yFhv) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=fDR4hzavDF)[STaRFormer: Semi-Supervised Task-Informed Representation Learning via Dynamic Attention-Based Regional Masking for Sequential Data](https://openreview.net/forum?id=fDR4hzavDF) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=xB1ZNgq0Xp)[Synthetic Series-Symbol Data Generation for Time Series Foundation Models](https://openreview.net/forum?id=xB1ZNgq0Xp) | NeurIPS |
+| 2025 | [](https://openreview.net/forum?id=f0660KxvT2)[TRACE: Grounding Time Series in Context for Multimodal Embedding and Retrieval](https://openreview.net/forum?id=f0660KxvT2) | NeurIPS |
+| 2026 | [](https://ojs.aaai.org/index.php/AAAI/article/view/39545)[Beyond Observations: Reconstruction Error-Guided Irregularly Sampled Time Series Representation Learning](https://ojs.aaai.org/index.php/AAAI/article/view/39545) | AAAI |
+| 2026 | [](https://ojs.aaai.org/index.php/AAAI/article/view/39965)[Role Hypergraph Contrastive Learning for Multivariate Time-Series Analysis](https://ojs.aaai.org/index.php/AAAI/article/view/39965) | AAAI |
+| 2026 | [](https://arxiv.org/abs/2602.16224)[Amortized Predictability-aware Training Framework for Time Series Forecasting and Classification](https://arxiv.org/abs/2602.16224) | WWW |
+| 2026 | [](https://openreview.net/forum?id=tooDJHBSvO)[DiffSDA: Unsupervised Diffusion Sequential Disentanglement Across Modalities](https://openreview.net/forum?id=tooDJHBSvO) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=HK6t5x5gJq)[FeDaL: Federated Dataset Learning for General Time Series Foundation Models](https://openreview.net/forum?id=HK6t5x5gJq) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=PWM6FERWz9)[GTM: A General Time-series Model for Enhanced Representation Learning of Time-Series data](https://openreview.net/forum?id=PWM6FERWz9) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=iPAy5VpGQa)[HiMAE: Hierarchical Masked Autoencoders Discover Resolution-Specific Structure in Wearable Time Series](https://openreview.net/forum?id=iPAy5VpGQa) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=1ifQzlETeG)[MindMix: A Multimodal Foundation Model for Auditory Perception Decoding via Deep Neural-Acoustic Alignment](https://openreview.net/forum?id=1ifQzlETeG) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=EphTlUJ4XN)[PINFDiT: Energy-Based Physics-Informed Diffusion Transformers for General-purpose Time Series Tasks](https://openreview.net/forum?id=EphTlUJ4XN) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=N51nP3TBwR)[Stochastic Optimal Control for Continuous-Time fMRI Representation Learning](https://openreview.net/forum?id=N51nP3TBwR) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=S1CW6PLsqS)[SupCLAP: Controlling Optimization Trajectory Drift in Audio-Text Contrastive Learning with Support Vector Regularization](https://openreview.net/forum?id=S1CW6PLsqS) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=Kw2mvnzCoc)[TSPulse: Tiny Pre-Trained Models with Disentangled Representations for Rapid Time-Series Analysis](https://openreview.net/forum?id=Kw2mvnzCoc) | ICLR |
+| 2026 | [](https://openreview.net/forum?id=JF4045xnhl)[A robust PPG foundation model using multimodal physiological supervision](https://openreview.net/forum?id=JF4045xnhl) | ICML |
+| 2026 | [](https://openreview.net/forum?id=5ooFLqHTo4)[Divide and Contrast: Learning Robust Temporal Features without Augmentation](https://openreview.net/forum?id=5ooFLqHTo4) | ICML |
+| 2026 | [](https://openreview.net/forum?id=66l0POQkge)[From Teacher Pathways to Invariant Manifolds: Consensus Subspace Distillation for TSFMs](https://openreview.net/forum?id=66l0POQkge) | ICML |
+| 2026 | [](https://openreview.net/forum?id=lNoaqrOXti)[Giving Sensors a Voice: Multimodal JEPA for Semantic Time-Series Embeddings](https://openreview.net/forum?id=lNoaqrOXti) | ICML |
+| 2026 | [](https://openreview.net/forum?id=rlVGCyjqnt)[OSF: On Pre-training and Scaling of Sleep Foundation Models](https://openreview.net/forum?id=rlVGCyjqnt) | ICML |
+| 2026 | [](https://openreview.net/forum?id=7sYtYeiJan)[PHALAR: Phasors for Learned Musical Audio Representations](https://openreview.net/forum?id=7sYtYeiJan) | ICML |
+| 2026 | [](https://openreview.net/forum?id=NxbSbkLNMc)[Physiology-Aware Masked Cross-Modal Reconstruction for Biosignal Representation Learning](https://openreview.net/forum?id=NxbSbkLNMc) | ICML |
+| 2026 | [](https://openreview.net/forum?id=hTT0nkTaM3)[ProSAR: Prototype-Guided Semantic Augmentation and Refinement for Time Series Contrastive Learning](https://openreview.net/forum?id=hTT0nkTaM3) | ICML |
+| 2026 | [](https://openreview.net/forum?id=PKgGsbORt9)[SIGMA-PPG: Statistical-prior Informed Generative Masking Architecture for PPG Foundation Model](https://openreview.net/forum?id=PKgGsbORt9) | ICML |
+| 2026 | [](https://openreview.net/forum?id=9wpwfSJCp9)[SleepLM: Natural-Language Intelligence for Human Sleep](https://openreview.net/forum?id=9wpwfSJCp9) | ICML |
+| 2026 | [](https://openreview.net/forum?id=e9hvlHlUas)[SleepMaMi: A Universal Sleep Foundation Model for Integrating Macro- and Micro-structures](https://openreview.net/forum?id=e9hvlHlUas) | ICML |
+| 2026 | [](https://openreview.net/forum?id=vHaaDCLF0M)[SPEAR: A Unified SSL Framework for Learning Speech and Audio Representations](https://openreview.net/forum?id=vHaaDCLF0M) | ICML |
+| 2026 | [](https://openreview.net/forum?id=Dtue4WLYSk)[Zeus: Towards Tuning-Free Foundation Model for Time Series Analysis](https://openreview.net/forum?id=Dtue4WLYSk) | ICML |
+| 2026 | [](https://dl.acm.org/doi/10.1145/3770855.3818911)[AnyPPG: An ECG-Guided PPG Foundation Model Trained on Over 100,000 Hours of Recordings for Holistic Health Profiling](https://dl.acm.org/doi/10.1145/3770855.3818911) | KDD |
+| 2026 | [](https://dl.acm.org/doi/10.1145/3770855.3818881)[CAP: Towards PPG Universal Representation Learning with Patient-level Supervision](https://dl.acm.org/doi/10.1145/3770855.3818881) | KDD |
+| 2026 | [](https://www.ijcai.org/proceedings/2026/777)[DNA-PPG: A Foundation Model for Photoplethysmography via Dual Neighborhood Alignment](https://www.ijcai.org/proceedings/2026/777) | IJCAI |
+| 2026 | [](https://www.ijcai.org/proceedings/2026/320)[Frequency-Aware Augmentation and Alignment for Time Series Contrastive Learning](https://www.ijcai.org/proceedings/2026/320) | IJCAI |
+| 2026 | [](https://www.ijcai.org/proceedings/2026/274)[H²SCAN: Adaptive Time Series Representation Learning via Heterogeneous Hypergraph Structure-aware Contrasts](https://www.ijcai.org/proceedings/2026/274) | IJCAI |
+| 2026 | [](https://openreview.net/forum?id=y12FDZrZbA)[Asymmetric Hierarchical Anchoring for Robust Audio–Visual Cross-Modal Generalization](https://openreview.net/forum?id=y12FDZrZbA) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=hHHYsu22Sj)[Attribution-Guided Shared-Private Decoupling for Noise-Reduced Audio-Visual Representation Learning](https://openreview.net/forum?id=hHHYsu22Sj) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=aa8QwF7hqk)[AudioSphere: Towards Self-Supervised Spatial Audio Representation Models](https://openreview.net/forum?id=aa8QwF7hqk) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=54rAPNnSej)[Brain-OF: An Omnifunctional Foundation Model for fMRI, EEG and MEG](https://openreview.net/forum?id=54rAPNnSej) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=SxWZ7KJ3KP)[GlucoFM: A Dual-Stream Foundation Model for Continuous Glucose Monitoring](https://openreview.net/forum?id=SxWZ7KJ3KP) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=jyIfuVt2UU)[Progressive Memory Transformer: Memory-Aware Attention for Time-Series](https://openreview.net/forum?id=jyIfuVt2UU) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=8oUdUwcYqg)[STEP: Learning STructured Embeddings for Progressive Time Series](https://openreview.net/forum?id=8oUdUwcYqg) | NeurIPS |
+| 2026 | [](https://openreview.net/forum?id=5BWCy21RFh)[VCR: Learning Valid Contextual Representation for Incomplete Wearable Signals](https://openreview.net/forum?id=5BWCy21RFh) | NeurIPS |
 
 
 
